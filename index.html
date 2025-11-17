@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KebaByte - Official Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">KebaByte</div>
+        <ul class="nav-menu">
+            <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+            <li><a href="#" data-page="order" class="nav-link">Pesan Sekarang</a></li>
+            <li><a href="#" data-page="history" class="nav-link">Recent History</a></li>
+            <li><a href="#" data-page="help" class="nav-link">Help</a></li>
+            <li><a href="#" data-page="admin" class="nav-link">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="welcome-title">Selamat Datang di Official KebaByte Website</h1>
+                <p class="welcome-subtitle">by Kelompok 5 PKWU A</p>
+                <p class="welcome-text">Silahkan melihat menu dibawah dan ke halaman Pesan Sekarang untuk memesan</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <h2 class="section-title">Menu Kami</h2>
+            <div id="menuGrid" class="menu-grid">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Page -->
+    <section id="order" class="page">
+        <div class="container">
+            <h2 class="section-title">Pesan Sekarang</h2>
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="customerName">Nama Pemesan</label>
+                    <input type="text" id="customerName" required placeholder="Masukkan nama Anda">
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryAddress">Alamat Pengiriman (Kelas)</label>
+                    <input type="text" id="deliveryAddress" required placeholder="Contoh: Kelas XII-A">
+                </div>
+
+                <div class="form-group">
+                    <label>Pilih Menu</label>
+                    <div id="orderMenuList" class="order-menu-list">
+                        <!-- Menu items for ordering will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Ringkasan Pesanan</h3>
+                    <div id="orderSummary" class="summary-items"></div>
+                    <div class="total-price">
+                        <strong>Total:</strong>
+                        <span id="totalPrice">Rp 0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large">Kirim Pesanan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Recent History Page -->
+    <section id="history" class="page">
+        <div class="container">
+            <h2 class="section-title">Recent History</h2>
+            <div id="historyList" class="history-list">
+                <!-- Order history will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Page -->
+    <section id="help" class="page">
+        <div class="container">
+            <h2 class="section-title">Panduan Pemesanan</h2>
+            <div class="help-content">
+                <div class="help-card">
+                    <h3>1. Pilih Menu</h3>
+                    <p>Lihat menu yang tersedia di halaman Home. Kami menyediakan berbagai pilihan kebab dengan harga terjangkau.</p>
+                </div>
+                <div class="help-card">
+                    <h3>2. Pesan Sekarang</h3>
+                    <p>Klik menu "Pesan Sekarang" di navbar. Isi nama dan kelas Anda, lalu pilih menu yang diinginkan.</p>
+                </div>
+                <div class="help-card">
+                    <h3>3. Atur Jumlah</h3>
+                    <p>Gunakan tombol + dan - untuk mengatur jumlah pesanan. Anda bisa memesan lebih dari satu jenis menu sekaligus.</p>
+                </div>
+                <div class="help-card">
+                    <h3>4. Kirim Pesanan</h3>
+                    <p>Pastikan semua data sudah benar, lalu klik tombol "Kirim Pesanan". Pesanan Anda akan masuk ke sistem.</p>
+                </div>
+                <div class="help-card">
+                    <h3>5. Cek Status</h3>
+                    <p>Lihat status pesanan Anda di menu "Recent History". Status akan diupdate oleh admin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Login Page -->
+    <section id="admin" class="page">
+        <div class="container">
+            <div id="adminLogin" class="admin-login">
+                <h2 class="section-title">Admin Login</h2>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" required placeholder="Masukkan password admin">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+
+            <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+                <div class="admin-header">
+                    <h2 class="section-title">Admin Dashboard</h2>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="orders">Kelola Pesanan</button>
+                    <button class="tab-btn" data-tab="menu">Kelola Menu</button>
+                    <button class="tab-btn" data-tab="background">Background Home</button>
+                </div>
+
+                <!-- Orders Management Tab -->
+                <div id="ordersTab" class="tab-content active">
+                    <h3>Pesanan Masuk</h3>
+                    <div id="adminOrdersList" class="admin-orders-list">
+                        <!-- Orders will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Menu Management Tab -->
+                <div id="menuTab" class="tab-content">
+                    <h3>Kelola Menu</h3>
+                    <form id="addMenuForm" class="add-menu-form">
+                        <div class="form-group">
+                            <label for="menuName">Nama Menu</label>
+                            <input type="text" id="menuName" required placeholder="Contoh: Kebab Smoked Beef">
+                        </div>
+                        <div class="form-group">
+                            <label for="menuPrice">Harga (Rp)</label>
+                            <input type="number" id="menuPrice" required placeholder="15000">
+                        </div>
+                        <div class="form-group">
+                            <label for="menuDescription">Deskripsi</label>
+                            <textarea id="menuDescription" required placeholder="Deskripsi menu..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="menuImage">Upload Foto Menu</label>
+                            <input type="file" id="menuImage" accept="image/*" required>
+                            <div id="menuImagePreview" class="image-preview"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Tambah Menu</button>
+                    </form>
+
+                    <h3>Daftar Menu</h3>
+                    <div id="adminMenuList" class="admin-menu-list">
+                        <!-- Menu items for admin will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Background Management Tab -->
+                <div id="backgroundTab" class="tab-content">
+                    <h3>Upload Background Home Page</h3>
+                    <form id="uploadBackgroundForm" class="upload-bg-form">
+                        <div class="form-group">
+                            <label for="backgroundImage">Pilih Foto Background</label>
+                            <input type="file" id="backgroundImage" accept="image/*" required>
+                            <div id="bgImagePreview" class="image-preview"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Upload Background</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
